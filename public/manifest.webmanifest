@@ -1,0 +1,18 @@
+{
+  "name": "KasKu — Monitor Keuangan Pribadi",
+  "short_name": "KasKu",
+  "description": "Aplikasi keuangan pribadi untuk mencatat pemasukan, pengeluaran, dan transfer dengan sinkronisasi real-time HP & Laptop.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#10b981",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
