@@ -6,3 +6,4 @@ dist-ssr
 src-tauri/target
 src-tauri/WixTools
 app-icon.png
+.vercel
