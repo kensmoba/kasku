@@ -31,21 +31,29 @@ async function saveBytesToDevice(
   filterName: string,
   extensions: string[],
 ): Promise<boolean> {
-  if (isTauriRuntime()) {
-    const { save } = await import('@tauri-apps/plugin-dialog');
-    const { writeFile } = await import('@tauri-apps/plugin-fs');
+  const isMobileUA =
+    typeof navigator !== 'undefined' &&
+    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-    const selectedPath = await save({
-      defaultPath: defaultFilename,
-      filters: [{ name: filterName, extensions }],
-    });
+  if (isTauriRuntime() && !isMobileUA) {
+    try {
+      const { save } = await import('@tauri-apps/plugin-dialog');
+      const { writeFile } = await import('@tauri-apps/plugin-fs');
 
-    if (!selectedPath) {
-      return false;
+      const selectedPath = await save({
+        defaultPath: defaultFilename,
+        filters: [{ name: filterName, extensions }],
+      });
+
+      if (!selectedPath) {
+        return false;
+      }
+
+      await writeFile(selectedPath, bytes);
+      return true;
+    } catch {
+      // Fallback ke download browser standar jika dialog native tidak didukung
     }
-
-    await writeFile(selectedPath, bytes);
-    return true;
   }
 
   const buffer = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
